@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #12141C;
+  color: #F3EDE3;
+  font-family: 'Inter', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1B1E29;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2E3D;
+  border-radius: 4px;
+}
+
+.tear-line {
+  position: relative;
+  border-top: 2px dashed #2A2E3D;
+}
+.tear-line::before,
+.tear-line::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: #12141C;
+  border-radius: 50%;
+}
+.tear-line::before {
+  left: -8px;
+}
+.tear-line::after {
+  right: -8px;
+}
