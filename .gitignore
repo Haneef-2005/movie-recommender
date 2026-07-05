@@ -20,7 +20,6 @@ dist/
 .vscode/
 .idea/
 
-# Raw dataset + generated model artifacts (large; see README for how to regenerate)
-data/*.csv
+# Generated model artifacts (regenerated at build time from data/ — see render.yaml)
 model/*.pkl
 model/*.npy

@@ -13,6 +13,18 @@ and served through a React frontend styled like a ticket booth.
 
 ---
 
+## Screenshots
+
+| Homepage | Recommendations |
+|---|---|
+| ![Homepage](docs/screenshots/homepage.png) | ![Recommendations](docs/screenshots/recommendations.png) |
+
+| Building a watchlist | Mobile |
+|---|---|
+| ![Watchlist](docs/screenshots/watchlist.png) | <img src="docs/screenshots/mobile.png" width="250" /> |
+
+---
+
 ## What it does
 
 1. You search and pick a handful of movies you like.
@@ -97,11 +109,10 @@ movie-recommender/
 ## Running it locally
 
 ### 1. Get the dataset
-The raw CSVs and generated model artifacts aren't committed to this repo (the
-similarity matrix alone is ~116MB). Download the MovieLens 1M dataset's
-`movies.csv` and `ratings.csv` (tab-separated, `movie_id`/`title`/`genres` and
-`user_id`/`movie_id`/`rating`/`timestamp` columns respectively) into a `data/`
-folder at the project root.
+The MovieLens 1M CSVs (`data/movies.csv`, `data/ratings.csv`) are committed to
+this repo, so nothing to download — clone and go. (The generated model
+artifacts in `model/` are *not* committed, since the similarity matrix alone
+is ~116MB; you'll build those in step 2.)
 
 ### 2. Build the model (one-time)
 ```bash
@@ -151,11 +162,39 @@ pytest -v
 
 ## Deployment
 
-- **Backend** → Render or Railway (both have free tiers that work fine for this dataset size)
-- **Frontend** → Vercel or Netlify
+This repo includes `render.yaml` (backend) and `frontend/vercel.json` (frontend),
+so both platforms can pick up the config automatically.
 
-Remember to update the CORS origins in `api/main.py` from `["*"]` to your actual
-deployed frontend URL before going to production.
+### Backend → Render
+
+1. Push this repo to GitHub (see below if you haven't already).
+2. Go to [render.com](https://render.com) → **New** → **Blueprint** → connect your repo.
+   Render will detect `render.yaml` and configure the service automatically.
+3. Render will run `pip install -r api/requirements.txt && python3 build_model.py`
+   as the build step — this regenerates the model artifacts fresh on every deploy,
+   which is why `data/*.csv` is committed but `model/*.pkl` / `model/*.npy` aren't.
+4. Once deployed, note your backend URL (e.g. `https://cinematch-api.onrender.com`).
+
+### Frontend → Vercel
+
+1. Go to [vercel.com](https://vercel.com) → **New Project** → import the same repo,
+   set the **root directory** to `frontend`.
+2. Add an environment variable: `VITE_API_URL` = your Render backend URL from above.
+3. Deploy. Vercel builds with `npm run build` and serves `dist/` automatically.
+
+### Connect the two
+
+Go back to Render → your service → **Environment** → set `ALLOWED_ORIGINS` to your
+Vercel URL (e.g. `https://cinematch.vercel.app`) instead of `*`, and redeploy.
+This locks CORS down so only your frontend can call the API in production.
+
+### Pushing to GitHub (if you haven't yet)
+```bash
+cd movie-recommender
+git remote add origin https://github.com/<your-username>/<repo-name>.git
+git branch -M main
+git push -u origin main
+```
 
 ---
 

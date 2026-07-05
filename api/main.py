@@ -13,6 +13,7 @@ Run locally:
   uvicorn main:app --reload --port 8000
 """
 
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -38,10 +39,15 @@ ALL_GENRES = sorted({g for genre_list in movies["genre_list"] for g in genre_lis
 
 app = FastAPI(title="Movie Recommender API", version="1.0.0")
 
-# Wide-open CORS for local dev; tighten to your deployed frontend origin before shipping.
+# In production, set ALLOWED_ORIGINS to your deployed frontend URL(s), comma-separated,
+# e.g. ALLOWED_ORIGINS=https://cinematch.vercel.app
+# Defaults to "*" for local development.
+_origins_env = os.getenv("ALLOWED_ORIGINS", "*")
+ALLOWED_ORIGINS = ["*"] if _origins_env == "*" else [o.strip() for o in _origins_env.split(",")]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: cinematch-api
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r api/requirements.txt && python3 build_model.py"
+    startCommand: "cd api && uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"  # replace with your deployed frontend URL after the frontend is live
